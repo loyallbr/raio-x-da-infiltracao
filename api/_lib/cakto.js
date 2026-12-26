@@ -49,9 +49,10 @@ function hasServerCredentials() {
 }
 
 function getSdkClientId() {
-  // Chave pública dedicada ao Cakto SDK (escopo card_tokens).
-  // Por segurança, nunca expomos CAKTO_CLIENT_SECRET nem CAKTO_CLIENT_ID no navegador.
-  return (process.env.CAKTO_SDK_CLIENT_ID || "").trim();
+  // O Cakto SDK precisa apenas do client_id (escopo card_tokens) no navegador.
+  // Se houver uma chave dedicada CAKTO_SDK_CLIENT_ID, ela tem prioridade;
+  // caso contrário, usa CAKTO_CLIENT_ID. CAKTO_CLIENT_SECRET nunca sai do servidor.
+  return (process.env.CAKTO_SDK_CLIENT_ID || process.env.CAKTO_CLIENT_ID || "").trim();
 }
 
 async function getAccessToken() {
