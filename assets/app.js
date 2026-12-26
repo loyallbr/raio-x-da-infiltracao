@@ -1,42 +1,20 @@
-// Configuração central de checkouts (Cakto e Wiapy) + repasse automático de UTMs.
-// Basta colar seus links reais abaixo. Para testar checkout na mesma página sem duplicar HTML,
-// use ?ck=cakto ou ?ck=wiapy na URL do anúncio (ex.: /obra?ck=wiapy).
-window.RAIOX_CONFIG = {
-  checkoutPadrao: "cakto", // "cakto" ou "wiapy"
-  checkouts: {
-    cakto: {
-      basico: "#planos",   // Cole aqui o link Cakto do Plano Básico (R$ 17,90)
-      completo: "#planos", // Cole aqui o link Cakto do Plano Completo (R$ 27,90)
-    },
-    wiapy: {
-      basico: "#planos",   // Cole aqui o link Wiapy do Plano Básico (R$ 17,90)
-      completo: "#planos", // Cole aqui o link Wiapy do Plano Completo (R$ 27,90)
-    },
-  },
-};
-
+// Repasse automático de UTMs nos links de checkout (cada página já define seu próprio checkout fixo no HTML:
+// Página A / = Wiapy | Página B /obra = Cakto).
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Seleção de checkout (?ck=cakto ou ?ck=wiapy) + repasse automático de UTMs
+  // 1. Repasse automático de UTMs/parâmetros (ignorando ?ck= caso venha na URL)
   const params = new URLSearchParams(window.location.search);
-  const requestedCk = (params.get("ck") || "").toLowerCase();
-  const activeCk =
-    requestedCk && window.RAIOX_CONFIG.checkouts[requestedCk]
-      ? requestedCk
-      : window.RAIOX_CONFIG.checkoutPadrao;
-  const links = window.RAIOX_CONFIG.checkouts[activeCk] || {};
-  const currentSearch = window.location.search;
+  params.delete("ck");
+  const forwardQuery = params.toString();
 
-  document.querySelectorAll("[data-checkout]").forEach((btn) => {
-    const type = btn.getAttribute("data-checkout");
-    const targetUrl = type === "basico" ? links.basico : links.completo;
-    if (targetUrl && targetUrl.startsWith("http")) {
-      const sep = targetUrl.includes("?") ? "&" : "?";
-      btn.setAttribute(
-        "href",
-        currentSearch ? `${targetUrl}${sep}${currentSearch.slice(1)}` : targetUrl
-      );
-    }
-  });
+  if (forwardQuery) {
+    document.querySelectorAll("[data-checkout]").forEach((btn) => {
+      const targetUrl = btn.getAttribute("href");
+      if (targetUrl && targetUrl.startsWith("http")) {
+        const sep = targetUrl.includes("?") ? "&" : "?";
+        btn.setAttribute("href", `${targetUrl}${sep}${forwardQuery}`);
+      }
+    });
+  }
 
   // 2. Carrossel horizontal "Veja por dentro"
   const track = document.getElementById("carouselTrack");
