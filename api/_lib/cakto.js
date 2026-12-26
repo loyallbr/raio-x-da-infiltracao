@@ -13,7 +13,7 @@ const PLAN_CONFIG = {
     label: "Plano Básico — Raio-X da Infiltração",
     priceLabel: "R$ 17,90",
     priceNumber: 17.9,
-    defaultOfferId: "ng8p9u7_1552718",
+    defaultOfferId: "ng8p9u7",
     fallbackCheckoutUrl: "https://pay.cakto.com.br/ng8p9u7_1552718",
     envKey: "CAKTO_OFFER_BASICO",
   },
@@ -21,7 +21,7 @@ const PLAN_CONFIG = {
     label: "Plano Completo — Raio-X da Infiltração + 4 Bônus",
     priceLabel: "R$ 27,90",
     priceNumber: 27.9,
-    defaultOfferId: "45epj58_1552753",
+    defaultOfferId: "45epj58",
     fallbackCheckoutUrl: "https://pay.cakto.com.br/45epj58_1552753",
     envKey: "CAKTO_OFFER_COMPLETO",
   },
@@ -30,7 +30,8 @@ const PLAN_CONFIG = {
 function getPlan(planKey) {
   const plan = PLAN_CONFIG[planKey];
   if (!plan) return null;
-  const offerId = (process.env[plan.envKey] || plan.defaultOfferId || "").trim();
+  const rawOfferId = (process.env[plan.envKey] || plan.defaultOfferId || "").trim();
+  const offerId = rawOfferId.split("_")[0].trim();
   return {
     key: planKey,
     label: plan.label,
