@@ -1,18 +1,34 @@
-// Configuração central de checkout e UTMs (substitua pelos seus links Hotmart/Cakto/Kiwify quando cadastrar)
+// Configuração central de checkouts (Cakto e Wiapy) + repasse automático de UTMs.
+// Basta colar seus links reais abaixo. Para testar checkout na mesma página sem duplicar HTML,
+// use ?ck=cakto ou ?ck=wiapy na URL do anúncio (ex.: /obra?ck=wiapy).
 window.RAIOX_CONFIG = {
-  checkoutBasico: "#planos",
-  checkoutCompleto: "#planos",
+  checkoutPadrao: "cakto", // "cakto" ou "wiapy"
+  checkouts: {
+    cakto: {
+      basico: "#planos",   // Cole aqui o link Cakto do Plano Básico (R$ 17,90)
+      completo: "#planos", // Cole aqui o link Cakto do Plano Completo (R$ 27,90)
+    },
+    wiapy: {
+      basico: "#planos",   // Cole aqui o link Wiapy do Plano Básico (R$ 17,90)
+      completo: "#planos", // Cole aqui o link Wiapy do Plano Completo (R$ 27,90)
+    },
+  },
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Repasse automático de parâmetros UTM pros links de checkout externos
+  // 1. Seleção de checkout (?ck=cakto ou ?ck=wiapy) + repasse automático de UTMs
+  const params = new URLSearchParams(window.location.search);
+  const requestedCk = (params.get("ck") || "").toLowerCase();
+  const activeCk =
+    requestedCk && window.RAIOX_CONFIG.checkouts[requestedCk]
+      ? requestedCk
+      : window.RAIOX_CONFIG.checkoutPadrao;
+  const links = window.RAIOX_CONFIG.checkouts[activeCk] || {};
   const currentSearch = window.location.search;
+
   document.querySelectorAll("[data-checkout]").forEach((btn) => {
     const type = btn.getAttribute("data-checkout");
-    const targetUrl =
-      type === "basico"
-        ? window.RAIOX_CONFIG.checkoutBasico
-        : window.RAIOX_CONFIG.checkoutCompleto;
+    const targetUrl = type === "basico" ? links.basico : links.completo;
     if (targetUrl && targetUrl.startsWith("http")) {
       const sep = targetUrl.includes("?") ? "&" : "?";
       btn.setAttribute(
