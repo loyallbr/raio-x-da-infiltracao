@@ -119,15 +119,16 @@ img {
 }
 
 .hero-mockup-wrap {
-  margin: 24px auto 20px;
-  max-width: 340px;
+  margin: 22px auto 18px;
+  max-width: 780px;
   position: relative;
 }
 
 .hero-mockup-wrap img {
   margin: 0 auto;
   width: 100%;
-  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.42));
+  height: auto;
+  filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.52));
 }
 
 .hero-sub {
