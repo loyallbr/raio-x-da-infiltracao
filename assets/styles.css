@@ -343,7 +343,7 @@ img {
 
 .carousel-hint {
   font-size: 12.5px;
-  color: #64748B;
+  color: #475569;
   font-weight: 600;
 }
 
@@ -905,7 +905,7 @@ img {
 .plan-foot {
   font-size: 12px;
   margin-top: 12px;
-  color: #6B7280;
+  color: #4B5563;
 }
 
 .plan-complete .plan-foot {
@@ -1132,7 +1132,7 @@ img {
 /* ============ FOOTER ============ */
 .site-footer {
   background: #000000;
-  color: #9CA3AF;
+  color: #CBD5E1;
   padding: 36px 0 42px;
   text-align: center;
   font-size: 12px;
